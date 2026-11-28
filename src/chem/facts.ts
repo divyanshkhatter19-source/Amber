@@ -1,0 +1,38 @@
+// Preparation, reactions and catalysts for common NCERT / JEE molecules, keyed by Hill formula.
+export type Fact = { name: string; made: string[]; reacts: string[]; cat: string[]; note?: string }
+export const FACTS: Record<string, Fact> = {
+  H2O: { name: 'Water', made: ['2H₂ + O₂ → 2H₂O (burning hydrogen)', 'Acid + base → salt + water (neutralisation)'], reacts: ['2Na + 2H₂O → 2NaOH + H₂', '2H₂O → 2H₂ + O₂ (electrolysis)', 'CaO + H₂O → Ca(OH)₂'], cat: ['Electrolysis needs a little acid or base to conduct'], note: 'Bent at 104.5° because two lone pairs squeeze the O–H bonds; that makes water polar.' },
+  CO2: { name: 'Carbon dioxide', made: ['C + O₂ → CO₂', 'CaCO₃ → CaO + CO₂ (heating limestone)', 'CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂ (lab)'], reacts: ['Ca(OH)₂ + CO₂ → CaCO₃ + H₂O (limewater turns milky)', '6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ (photosynthesis)'], cat: ['Sunlight and chlorophyll for photosynthesis'], note: 'Linear, so the two C=O dipoles cancel and CO₂ is non-polar.' },
+  H3N: { name: 'Ammonia', made: ['N₂ + 3H₂ ⇌ 2NH₃ (Haber process)', '2NH₄Cl + Ca(OH)₂ → CaCl₂ + 2NH₃ + 2H₂O (lab)'], reacts: ['NH₃ + HCl → NH₄Cl', '4NH₃ + 5O₂ → 4NO + 6H₂O (Ostwald process)', 'Cu²⁺ + 4NH₃ → [Cu(NH₃)₄]²⁺ (deep blue)'], cat: ['Haber: iron oxide with K₂O and Al₂O₃ promoters, about 200 atm, about 700 K', 'Ostwald: platinum–rhodium gauze'], note: 'The lone pair on N makes ammonia a Lewis base and squeezes the angle to about 107°.' },
+  CH4: { name: 'Methane', made: ['Main component of natural gas', 'CH₃COONa + NaOH → CH₄ + Na₂CO₃ (soda lime, lab)', 'CO₂ + 4H₂ → CH₄ + 2H₂O (Sabatier)'], reacts: ['CH₄ + 2O₂ → CO₂ + 2H₂O', 'CH₄ + Cl₂ → CH₃Cl + HCl (sunlight, free radical)', 'CH₄ + H₂O → CO + 3H₂ (steam reforming)'], cat: ['Nickel for Sabatier and steam reforming', 'UV light starts chlorination'], note: 'Four identical sp³ bonds at 109.5°: the reference tetrahedron.' },
+  BF3: { name: 'Boron trifluoride', made: ['B₂O₃ + 3CaF₂ + 3H₂SO₄ → 2BF₃ + 3CaSO₄ + 3H₂O'], reacts: ['BF₃ + NH₃ → F₃B←NH₃ (adduct)', 'BF₃ + F⁻ → BF₄⁻'], cat: ['BF₃ itself is a Lewis-acid catalyst in organic reactions'], note: 'Boron has only six electrons around it, so BF₃ is electron-deficient and a Lewis acid.' },
+  Cl5P: { name: 'Phosphorus pentachloride', made: ['PCl₃ + Cl₂ → PCl₅', 'P₄ + 10Cl₂ → 4PCl₅'], reacts: ['PCl₅ + H₂O → POCl₃ + 2HCl', 'ROH + PCl₅ → RCl + POCl₃ + HCl', 'PCl₅ ⇌ PCl₃ + Cl₂ (on heating)'], cat: [], note: 'Axial P–Cl bonds are longer than equatorial ones, which is why PCl₅ is reactive.' },
+  F6S: { name: 'Sulfur hexafluoride', made: ['S₈ + 24F₂ → 8SF₆'], reacts: ['Very unreactive: six F atoms shield the sulfur'], cat: [], note: 'Used as an insulating gas in high-voltage equipment.' },
+  F4Xe: { name: 'Xenon tetrafluoride', made: ['Xe + 2F₂ → XeF₄ (873 K, 7 bar, nickel vessel)'], reacts: ['6XeF₄ + 12H₂O → 4Xe + 2XeO₃ + 24HF + 3O₂', 'XeF₄ + O₂F₂ → XeF₆ + O₂'], cat: [], note: 'Two lone pairs sit opposite each other, leaving a square planar shape.' },
+  O2S: { name: 'Sulfur dioxide', made: ['S + O₂ → SO₂', 'Na₂SO₃ + 2HCl → 2NaCl + H₂O + SO₂ (lab)'], reacts: ['2SO₂ + O₂ ⇌ 2SO₃ (contact process)', 'SO₂ + 2H₂S → 3S + 2H₂O', 'Bleaches by reduction in moist conditions'], cat: ['V₂O₅ for the contact process'] },
+  C6H6: { name: 'Benzene', made: ['3C₂H₂ → C₆H₆ (red-hot iron tube, 873 K)', 'Sodium benzoate + soda lime → benzene (decarboxylation)'], reacts: ['C₆H₆ + HNO₃ → C₆H₅NO₂ + H₂O (nitration)', 'C₆H₆ + CH₃Cl → C₆H₅CH₃ + HCl (Friedel–Crafts)', 'C₆H₆ + Br₂ → C₆H₅Br + HBr'], cat: ['Conc. H₂SO₄ for nitration', 'Anhydrous AlCl₃ for Friedel–Crafts', 'FeBr₃ or FeCl₃ for halogenation'], note: 'Six sp² carbons and a delocalised π cloud: substitution keeps the aromatic ring intact.' },
+  C2H6O: { name: 'Ethanol', made: ['C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂ (fermentation)', 'C₂H₄ + H₂O → C₂H₅OH (hydration of ethene)'], reacts: ['C₂H₅OH → CH₃CHO → CH₃COOH (oxidation)', 'C₂H₅OH + CH₃COOH ⇌ CH₃COOC₂H₅ + H₂O (esterification)', 'C₂H₅OH → C₂H₄ + H₂O (dehydration, 443 K)', '2C₂H₅OH + 2Na → 2C₂H₅ONa + H₂'], cat: ['Zymase (yeast) for fermentation', 'H₃PO₄ or H₂SO₄ for hydration', 'Acidified K₂Cr₂O₇ to oxidise', 'Conc. H₂SO₄ for esterification and dehydration'] },
+  H2O4S: { name: 'Sulfuric acid', made: ['Contact process: S → SO₂ → SO₃', 'SO₃ + H₂SO₄ → H₂S₂O₇ (oleum), then H₂S₂O₇ + H₂O → 2H₂SO₄'], reacts: ['Cu + 2H₂SO₄ (conc.) → CuSO₄ + SO₂ + 2H₂O', 'C₁₂H₂₂O₁₁ → 12C + 11H₂O (dehydrates sugar)'], cat: ['V₂O₅ for SO₂ → SO₃'] },
+  HNO3: { name: 'Nitric acid', made: ['Ostwald process: NH₃ → NO → NO₂ → HNO₃'], reacts: ['Cu + 4HNO₃ (conc.) → Cu(NO₃)₂ + 2NO₂ + 2H₂O', '3Cu + 8HNO₃ (dil.) → 3Cu(NO₃)₂ + 2NO + 4H₂O'], cat: ['Platinum–rhodium gauze'] },
+  C2H4: { name: 'Ethene', made: ['C₂H₅OH → C₂H₄ + H₂O (conc. H₂SO₄, 443 K)', 'Cracking of larger alkanes'], reacts: ['C₂H₄ + H₂ → C₂H₆', 'C₂H₄ + Br₂ → CH₂BrCH₂Br (decolourises bromine water)', 'nC₂H₄ → (–CH₂–CH₂–)ₙ (polythene)'], cat: ['Ni, Pt or Pd for hydrogenation', 'Ziegler–Natta for polymerisation'] },
+  C2H2: { name: 'Ethyne', made: ['CaC₂ + 2H₂O → C₂H₂ + Ca(OH)₂'], reacts: ['C₂H₂ + H₂O → CH₃CHO (hydration)', '3C₂H₂ → C₆H₆ (red-hot iron tube)', 'C₂H₂ + H₂ → C₂H₄ (Lindlar)'], cat: ['Hg²⁺ / H₂SO₄ for hydration', "Lindlar's catalyst for partial hydrogenation"] },
+  C2H4O2: { name: 'Ethanoic acid', made: ['Oxidation of ethanol', 'CH₃OH + CO → CH₃COOH (carbonylation)'], reacts: ['CH₃COOH + NaHCO₃ → CH₃COONa + H₂O + CO₂', 'CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O'], cat: ['Rhodium complex for carbonylation', 'Conc. H₂SO₄ for esterification'] },
+  ClH: { name: 'Hydrogen chloride', made: ['H₂ + Cl₂ → 2HCl', 'NaCl + H₂SO₄ → NaHSO₄ + HCl'], reacts: ['NH₃ + HCl → NH₄Cl (white fumes)', '4HCl + O₂ → 2Cl₂ + 2H₂O (Deacon)'], cat: ['CuCl₂ for the Deacon process'] },
+  N2: { name: 'Nitrogen', made: ['Fractional distillation of liquid air', 'NH₄Cl + NaNO₂ → N₂ + 2H₂O + NaCl (lab)'], reacts: ['N₂ + 3H₂ ⇌ 2NH₃', 'N₂ + O₂ → 2NO (lightning)'], cat: ['Iron for the Haber process'], note: 'The N≡N triple bond is why nitrogen is so unreactive.' },
+  O2: { name: 'Oxygen', made: ['Fractional distillation of liquid air', '2KClO₃ → 2KCl + 3O₂ (MnO₂, heat)'], reacts: ['C + O₂ → CO₂', '4Fe + 3O₂ → 2Fe₂O₃'], cat: ['MnO₂ when heating KClO₃'], note: 'Molecular orbital theory shows two unpaired electrons, so O₂ is paramagnetic.' },
+  H2O2: { name: 'Hydrogen peroxide', made: ['BaO₂·8H₂O + H₂SO₄ → BaSO₄ + H₂O₂ + 8H₂O', 'Auto-oxidation of 2-ethylanthraquinol (industry)'], reacts: ['2H₂O₂ → 2H₂O + O₂', 'PbS + 4H₂O₂ → PbSO₄ + 4H₂O'], cat: ['MnO₂ or catalase speeds decomposition'], note: 'Open-book shape: the O–O bond is non-planar.' },
+}
+
+// Balanced reactions the Lab animates atom by atom. Every species is built locally, so atoms map 1:1.
+export type Make = { r: [number, string][]; p: [number, string][]; cond: string; cat?: boolean }
+export const MAKE: Record<string, Make> = {
+  H2O: { r: [[2, 'H2'], [1, 'O2']], p: [[2, 'H2O']], cond: 'A spark: hydrogen burns in oxygen' },
+  H3N: { r: [[1, 'N2'], [3, 'H2']], p: [[2, 'NH3']], cond: 'Iron catalyst · 700 K · 200 atm', cat: true },
+  CO2: { r: [[1, 'C'], [1, 'O2']], p: [[1, 'CO2']], cond: 'Carbon burns in oxygen' },
+  CH4: { r: [[1, 'CO2'], [4, 'H2']], p: [[1, 'CH4'], [2, 'H2O']], cond: 'Nickel catalyst · Sabatier reaction', cat: true },
+  ClH: { r: [[1, 'H2'], [1, 'Cl2']], p: [[2, 'HCl']], cond: 'Sunlight starts the chain' },
+  O2S: { r: [[1, 'S'], [1, 'O2']], p: [[1, 'SO2']], cond: 'Sulfur burns in air' },
+  Cl5P: { r: [[1, 'PCl3'], [1, 'Cl2']], p: [[1, 'PCl5']], cond: 'Chlorine passed over PCl₃' },
+  F6S: { r: [[1, 'S'], [3, 'F2']], p: [[1, 'SF6']], cond: 'Sulfur in fluorine gas' },
+  F4Xe: { r: [[1, 'Xe'], [2, 'F2']], p: [[1, 'XeF4']], cond: '873 K · 7 bar · nickel vessel' },
+}
